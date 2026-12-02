@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Арбуз">
+  <path d="M8 18c18-16 46-8 52 22-16 18-46 16-52-22z" fill="#1B7A3D"/>
+  <path d="M12 20c16-13 40-6 45 18-14 15-40 13-45-18z" fill="#F2F7E8"/>
+  <path d="M16 22c14-11 35-5 39 15-13 13-35 11-39-15z" fill="#E23B5A"/>
+  <ellipse cx="28" cy="30" rx="2.1" ry="3.2" fill="#1A1A1A" transform="rotate(-28 28 30)"/>
+  <ellipse cx="38" cy="28" rx="2.1" ry="3.2" fill="#1A1A1A" transform="rotate(18 38 28)"/>
+  <ellipse cx="34" cy="38" rx="2.1" ry="3.2" fill="#1A1A1A" transform="rotate(-8 34 38)"/>
+  <ellipse cx="24" cy="38" rx="1.8" ry="2.8" fill="#1A1A1A" transform="rotate(22 24 38)"/>
+  <ellipse cx="44" cy="36" rx="1.8" ry="2.8" fill="#1A1A1A" transform="rotate(-32 44 36)"/>
+</svg>

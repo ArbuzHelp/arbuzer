@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ИП Арбузер — безработный, но не бесполезный: от перфоратора до бабушкиных пирогов. Аниматор, стройка, готовка и золотые руки.">
+  <title>ИП Арбузер — безработный, но не бесполезный</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="ИП Арбузер — наверх">
+        <img class="logo__icon" src="favicon.svg" width="36" height="36" alt="">
+        <span class="logo__text"><span class="logo__ip">ИП</span> Арбузер</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Разделы сайта">
+        <a href="#about">Обо мне</a>
+        <a href="#gallery">Фото</a>
+        <a href="#services">Услуги</a>
+        <a href="#why">Почему я</a>
+        <a href="#steps">Как работаю</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">ИП · открыт к любой работе</p>
+          <h1 id="hero-title"><span class="h1-ip">ИП</span> Арбузер</h1>
+          <p class="hero__slogan">Безработный, но не бесполезный: от перфоратора до бабушкиных пирогов</p>
+          <p class="hero__lead">Играю зомби и Месси на праздниках и съёмках, сверлю стены перфоратором, готовлю так, что бабушки просят добавки, и вообще берусь за любую честную работу.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://t.me/KingVmpp" rel="noopener noreferrer" target="_blank">Написать Арбузеру</a>
+            <a class="btn btn--ghost" href="#services">Чем могу помочь</a>
+          </div>
+        </div>
+        <div class="hero__photo">
+          <img src="./hero.webp" width="1300" height="1076" alt="ИП Арбузер — тёмные волосы с чёлкой, чёрный бомбер, два больших пальца вверх">
+        </div>
+      </div>
+    </section>
+
+    <!--
+      PHOTO SLIDER — сразу под зелёным героем.
+      Сейчас в слайдах сгенерированные фото (./*.webp). Их можно заменить живыми
+      снимками Арбузера, сохранив те же имена файлов или поправив src у <img class="slide__media">.
+      Полные версии: /workspace/arbuzer-photos/roles/{zombie,football,perforator,cooking,handyman}.jpg
+    -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="visually-hidden">Фото в рабочих образах</h2>
+      <div class="slider" data-slider>
+        <div class="slider__frame">
+          <div class="slider__viewport" tabindex="0" aria-roledescription="карусель" aria-label="Фотографии Арбузера в рабочих образах">
+            <ul class="slider__track">
+              <li class="slider__slide is-active" data-slide="0">
+                <figure>
+                  <img class="slide__media" src="./zombie.webp" width="1280" height="720" alt="ИП Арбузер в гриме забавного зомби на празднике">
+                  <figcaption>
+                    <strong class="slide__title">Роль зомби</strong>
+                    <span class="slide__line">Напугает гостей на любом празднике</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="slider__slide" data-slide="1" hidden>
+                <figure>
+                  <img class="slide__media" src="./football.webp" width="1280" height="720" alt="ИП Арбузер в голубо-белой форме номер 10 с мячом на футбольном поле">
+                  <figcaption>
+                    <strong class="slide__title">Роль Месси</strong>
+                    <span class="slide__line">Форма номер 10, мяч и характер уже в деле</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="slider__slide" data-slide="2" hidden>
+                <figure>
+                  <img class="slide__media" src="./perforator.webp" width="1280" height="720" alt="ИП Арбузер в каске сверлит стену перфоратором, вокруг летает пыль">
+                  <figcaption>
+                    <strong class="slide__title">Профи перфоратора</strong>
+                    <span class="slide__line">Пыль будет — результат тоже</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="slider__slide" data-slide="3" hidden>
+                <figure>
+                  <img class="slide__media" src="./cooking.webp" width="1280" height="720" alt="ИП Арбузер в поварском колпаке с противнем пирогов в окружении довольных бабушек">
+                  <figcaption>
+                    <strong class="slide__title">Повар, которого обожают бабушки</strong>
+                    <span class="slide__line">Пироги, от которых всегда просят ещё один</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="slider__slide" data-slide="4" hidden>
+                <figure>
+                  <img class="slide__media" src="./handyman.webp" width="1280" height="720" alt="ИП Арбузер с ящиком инструментов показывает большой палец вверх">
+                  <figcaption>
+                    <strong class="slide__title">Золотые руки</strong>
+                    <span class="slide__line">Берусь за любую работу и довожу до конца</span>
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+          <button class="slider__btn slider__btn--prev" type="button" aria-label="Предыдущий слайд">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5.5 9 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="slider__btn slider__btn--next" type="button" aria-label="Следующий слайд">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5 15 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="slider__dots" role="tablist" aria-label="Выбор слайда"></div>
+      </div>
+    </section>
+
+<section class="section" id="about">
+      <div class="container narrow">
+        <p class="section__label">Обо мне</p>
+        <h2>Безработный, но с золотыми руками и парой коронных ролей</h2>
+        <p>Меня зовут Арбузер — официально ИП Арбузер. Сейчас я открыт к любой честной работе: разовой или на несколько дней. В одном человеке у меня редко сочетаемое: могу выйти зомби на праздник или Месси на поле, уверенно работаю перфоратором на стройке и готовлю так, что бабушки просят добавки.</p>
+        <p>Если задача другая — тоже берюсь: золотые руки, спокойное отношение к нагрузке и прозрачные договорённости. Что делаем, к какому сроку и за какую сумму — обсуждаем заранее. Если дело мне не по зубам, скажу сразу, без пустых обещаний.</p>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="services">
+      <div class="container">
+        <p class="section__label">Чем могу помочь</p>
+        <h2>Роли, перфоратор, пироги — и всё, что между ними</h2>
+        <p class="section__lead">Коронные номера ниже. Если нужно что-то ещё — напишите, разберёмся.</p>
+        <ul class="cards">
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">🧟</span>
+            <h3>Зомби на праздник</h3>
+            <p>Грим, походка и характер — страшно только в меру, торт не пострадаёт. Дни рождения, Хэллоуин, корпоративы.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">⚽</span>
+            <h3>«Месси» на поле и на мероприятие</h3>
+            <p>Форма, мяч, трюки и подача. Это не настоящий Лео — зато настоящий энтузиазм и готовность войти в роль.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">🎬</span>
+            <h3>Аниматор и роли для съёмок</h3>
+            <p>Не только зомби и футболист: войду в образ, удержу характер и не подведу кадр на празднике или съёмке.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">🔨</span>
+            <h3>Перфоратор — коронный номер</h3>
+            <p>Отверстия, штробы, аккуратный демонтаж. Со стеной и инструментом на ты: пыль будет, результат тоже.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">🏗️</span>
+            <h3>Стройка и ремонт</h3>
+            <p>Подсобные и строительные задачи, когда нужны руки, каска и готовность работать, а не стоять в сторонке.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">🥧</span>
+            <h3>Готовка, от которой тают бабушки</h3>
+            <p>Пироги и домашняя еда. Могу приготовить к столу или помочь на кухне — самые строгие критики обычно просят ещё.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">🧰</span>
+            <h3>Золотые руки</h3>
+            <p>Полки, сборка, мелкий ремонт и дела по дому. То, что «само не починится», часто чинится этими руками.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">💪</span>
+            <h3>Любая другая работа</h3>
+            <p>Если это можно сделать руками, ногами или в образе — давайте обсудим. Разово или на несколько дней.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <p class="section__label">Почему я</p>
+        <h2>Редкое сочетание, которое почему-то работает</h2>
+        <div class="pros">
+          <article class="pro">
+            <span class="pro__num">01</span>
+            <h3>Играю роли всерьёз</h3>
+            <p>Зомби и Месси — не «для галочки». Гости и камера получают образ, а не человека в случайной футболке.</p>
+          </article>
+          <article class="pro">
+            <span class="pro__num">02</span>
+            <h3>С перфоратором на ты</h3>
+            <p>Стройка для меня не страшное слово, а рабочий инструмент. Делаю аккуратно и по договорённости.</p>
+          </article>
+          <article class="pro">
+            <span class="pro__num">03</span>
+            <h3>Готовлю так, что просят добавки</h3>
+            <p>Особенно это подтверждают самые строгие критики — бабушки. Пироги и домашняя кухня входят в список умений.</p>
+          </article>
+          <article class="pro">
+            <span class="pro__num">04</span>
+            <h3>Берусь за разное и честно</h3>
+            <p>Золотые руки плюс готовность к любой понятной работе. Срок и цена — заранее, без сюрпризов в конце.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="steps">
+      <div class="container">
+        <p class="section__label">Как работаю</p>
+        <h2>Три шага — и дело уже в работе</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__n">1</span>
+            <h3>Пишете или звоните</h3>
+            <p>Расскажите, что нужно: зомби на праздник, отверстие в стене, пироги к столу или что-то третье. Уточню детали, если что-то неясно.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">2</span>
+            <h3>Договариваемся</h3>
+            <p>Согласуем объём, время и стоимость. Если задача не моя — скажу сразу и не буду тянуть время.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">3</span>
+            <h3>Делаю — от перфоратора до пирогов</h3>
+            <p>Приезжаю и выполняю договорённость. Без лишней драмы — если только роль её отдельно не требует.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <p class="section__label">Контакты</p>
+        <h2>Напишите — отвечу и обсудим задачу</h2>
+        <p class="section__lead">Связаться со мной проще всего в Telegram: напишите, расскажите, что нужно сделать, и договоримся.</p>
+
+        <ul class="contacts">
+          <li>
+            <span class="contacts__kind">Telegram</span>
+            <a href="https://t.me/KingVmpp" rel="noopener noreferrer" target="_blank">@KingVmpp</a>
+          </li>
+        </ul>
+
+        <a class="btn btn--primary" href="https://t.me/KingVmpp" rel="noopener noreferrer" target="_blank">Написать в Telegram</a>
+        <p class="contacts__note">Город и график уточним при первом сообщении.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© ИП Арбузер · безработный, но не бесполезный</p>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
