@@ -745,6 +745,25 @@ ol {
   font-size: 0.95rem;
 }
 
+.contacts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--rind);
+  border: 1.5px solid var(--rind);
+  box-shadow: none;
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  background: var(--rind);
+  color: var(--white);
+}
+
 .footer {
   background: var(--seed);
   color: #d8d8d8;
@@ -810,6 +829,10 @@ ol {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .contacts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .slider__slide figcaption {
     padding: 5rem 4.2rem 1.6rem 1.8rem;
   }
@@ -829,7 +852,7 @@ ol {
   }
 
   .contacts {
-    grid-template-columns: minmax(16rem, 26rem);
+    grid-template-columns: repeat(2, minmax(16rem, 26rem));
   }
 
   .contacts li {
