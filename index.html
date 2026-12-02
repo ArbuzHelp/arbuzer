@@ -306,7 +306,7 @@
 
         <div class="contacts__actions">
           <a class="btn btn--primary" href="https://t.me/KingVmpp" rel="noopener noreferrer" target="_blank">Написать в Telegram</a>
-          <a class="btn btn--outline" href="tel:+79152576355">Позвонить</a>
+          <a class="btn btn--outline" href="tel:+79152576355" data-call-trigger aria-haspopup="dialog" aria-controls="call-dialog">Позвонить</a>
         </div>
         <p class="contacts__note">Город и график уточним при первом сообщении.</p>
       </div>
@@ -319,6 +319,20 @@
       <a href="#top">Наверх</a>
     </div>
   </footer>
+
+
+  <div class="call-dialog" id="call-dialog" data-call-dialog hidden>
+    <div class="call-dialog__backdrop" data-call-close></div>
+    <div class="call-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="call-dialog-title" tabindex="-1">
+      <button class="call-dialog__close" type="button" data-call-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <p class="visually-hidden" id="call-dialog-title">Позвонить Арбузеру</p>
+      <div class="call-dialog__handle" aria-hidden="true"></div>
+      <img class="call-dialog__photo" src="./call-photo.webp" width="600" height="800" alt="ИП Арбузер в панаме">
+      <a class="btn btn--primary call-dialog__call" href="tel:+79152576355">Позвонить</a>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

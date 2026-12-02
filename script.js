@@ -181,3 +181,102 @@
     });
   });
 })();
+
+(function () {
+  const dialog = document.querySelector("[data-call-dialog]");
+  const triggers = document.querySelectorAll("[data-call-trigger]");
+  if (!dialog || !triggers.length) return;
+
+  const panel = dialog.querySelector(".call-dialog__panel");
+  const closeEls = dialog.querySelectorAll("[data-call-close]");
+  let lastFocus = null;
+
+  const focusable = () =>
+    [...dialog.querySelectorAll("button, a[href]")].filter(
+      (el) => !el.hasAttribute("disabled") && el.offsetParent !== null
+    );
+
+  const setExpanded = (open) => {
+    triggers.forEach((trigger) => trigger.setAttribute("aria-expanded", open ? "true" : "false"));
+  };
+
+  const open = () => {
+    lastFocus = document.activeElement;
+    dialog.hidden = false;
+    document.body.classList.add("is-call-open");
+    dialog.getBoundingClientRect();
+    dialog.classList.add("is-open");
+    setExpanded(true);
+    const closeBtn = dialog.querySelector(".call-dialog__close");
+    if (closeBtn) closeBtn.focus();
+    else if (panel) panel.focus();
+  };
+
+  const close = () => {
+    if (dialog.hidden) return;
+    dialog.classList.remove("is-open");
+    document.body.classList.remove("is-call-open");
+    setExpanded(false);
+
+    const finish = () => {
+      dialog.hidden = true;
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    };
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      finish();
+      return;
+    }
+
+    let done = false;
+    const onEnd = (event) => {
+      if (event.target !== panel) return;
+      done = true;
+      panel.removeEventListener("transitionend", onEnd);
+      finish();
+    };
+    panel.addEventListener("transitionend", onEnd);
+    window.setTimeout(() => {
+      if (!done) {
+        panel.removeEventListener("transitionend", onEnd);
+        finish();
+      }
+    }, 350);
+  };
+
+  triggers.forEach((trigger) => {
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      open();
+    });
+  });
+
+  closeEls.forEach((el) => {
+    el.addEventListener("click", close);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (dialog.hidden) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const items = focusable();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+})();
