@@ -151,3 +151,33 @@
   goTo(0, false);
   start();
 })();
+
+(function () {
+  const players = document.querySelectorAll("[data-psych-player]");
+  players.forEach((root) => {
+    const video = root.querySelector("video");
+    const button = root.querySelector(".phone__play");
+    if (!video || !button) return;
+
+    const playWithSound = () => {
+      video.muted = false;
+      video.setAttribute("controls", "");
+      root.classList.add("is-playing");
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          root.classList.remove("is-playing");
+          video.removeAttribute("controls");
+        });
+      }
+    };
+
+    button.addEventListener("click", playWithSound);
+
+    video.addEventListener("ended", () => {
+      root.classList.remove("is-playing");
+      video.removeAttribute("controls");
+      video.currentTime = 0;
+    });
+  });
+})();

@@ -817,7 +817,7 @@ ol {
 
 @media (min-width: 980px) {
   .cards {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .pros {
@@ -906,5 +906,116 @@ ol {
   .slider__track {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.section--video {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(255, 93, 122, 0.16), transparent 42%),
+    var(--rind-deep);
+  color: var(--white);
+  padding: 4.5rem 0 4.8rem;
+}
+
+.section--video h2 {
+  color: var(--white);
+}
+
+.section--video .section__label {
+  color: var(--flesh-soft);
+}
+
+.section--video .section__lead {
+  color: #d7e8db;
+  margin-bottom: 2rem;
+}
+
+.phone {
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.phone__bezel {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 1.85rem;
+  overflow: hidden;
+  background: #050a08;
+  border: 3px solid rgba(234, 246, 216, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+.phone__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #111;
+  vertical-align: middle;
+}
+
+.phone__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  border: 0;
+  padding: 0;
+  background: rgba(8, 22, 16, 0.22);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.phone__play:hover,
+.phone__play:focus-visible {
+  background: rgba(8, 22, 16, 0.32);
+}
+
+.phone__play:focus-visible {
+  outline: 3px solid var(--flesh-soft);
+  outline-offset: -6px;
+}
+
+.phone__play-icon {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background: var(--flesh);
+  color: var(--white);
+  box-shadow: 0 10px 24px rgba(226, 59, 90, 0.4);
+  padding-left: 0.2rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.phone__play:hover .phone__play-icon,
+.phone__play:focus-visible .phone__play-icon {
+  background: var(--flesh-hot);
+  transform: scale(1.06);
+}
+
+.phone__play-text {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.phone.is-playing .phone__play {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .phone {
+    width: min(340px, 100%);
   }
 }

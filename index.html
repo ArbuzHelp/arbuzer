@@ -55,7 +55,7 @@
 
     <!--
       PHOTO SLIDER — сразу под зелёным героем.
-      Сейчас в слайдах сгенерированные фото (./*.webp). Их можно заменить живыми
+      Сейчас в слайдах сгенерированные фото (img/*.webp). Их можно заменить живыми
       снимками Арбузера, сохранив те же имена файлов или поправив src у <img class="slide__media">.
       Полные версии: /workspace/arbuzer-photos/roles/{zombie,football,perforator,cooking,handyman}.jpg
     -->
@@ -123,7 +123,39 @@
       </div>
     </section>
 
-<section class="section" id="about">
+    <section class="section section--video" id="psychologist" aria-labelledby="psych-title">
+      <div class="container">
+        <p class="section__label">Ещё одна сторона</p>
+        <h2 id="psych-title">Ещё и выслушает</h2>
+        <p class="section__lead">Диплома психолога нет, зато есть серьёзный взгляд и готовность выслушать. Короткий ролик без слов: почти серьёзно, слегка иронично.</p>
+
+        <div class="phone" data-psych-player>
+          <div class="phone__bezel">
+            <video
+              class="phone__video"
+              poster="./psychologist-poster.jpg"
+              preload="metadata"
+              playsinline
+              webkit-playsinline
+              controlslist="nodownload"
+              width="720"
+              height="1280"
+              title="Короткий ролик: Арбузер как психолог"
+            >
+              <source src="./psychologist.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="phone__play" aria-label="Смотреть видео со звуком: Ещё и выслушает">
+              <span class="phone__play-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5L8 5.5z" fill="currentColor"/></svg>
+              </span>
+              <span class="phone__play-text">Смотреть</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
       <div class="container narrow">
         <p class="section__label">Обо мне</p>
         <h2>Безработный, но с золотыми руками и парой коронных ролей</h2>
@@ -177,6 +209,11 @@
             <span class="card__icon" aria-hidden="true">💪</span>
             <h3>Любая другая работа</h3>
             <p>Если это можно сделать руками, ногами или в образе — давайте обсудим. Разово или на несколько дней.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">🛋️</span>
+            <h3>Выслушает</h3>
+            <p>Не психолог по диплому, зато умею слушать. Если нужно выговориться — включу серьёзный тон и буду на связи.</p>
           </li>
         </ul>
       </div>
